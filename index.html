@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Cursor with Trail</title>
+
+<style>
+body{
+  margin:0;
+  height:200vh;
+  background:#111;
+  color:white;
+  font-family:Arial, sans-serif;
+  cursor:none; /* Hide default cursor */
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+h1{
+  font-size:3rem;
+}
+
+button{
+  padding:15px 30px;
+  border:none;
+  background:#00bfff;
+  color:white;
+  font-size:1rem;
+  margin-top:20px;
+  border-radius:30px;
+  cursor:none;
+}
+
+/* Main Cursor */
+.cursor{
+  position:fixed;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:white;
+  pointer-events:none;
+  transform:translate(-50%, -50%);
+  z-index:1000;
+  transition:transform 0.15s ease;
+}
+
+/* Hover effect */
+.cursor.active{
+  transform:translate(-50%, -50%) scale(2);
+  background:#00bfff;
+}
+
+/* Trail Particles */
+.trail{
+  position:fixed;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#00bfff;
+  pointer-events:none;
+  transform:translate(-50%, -50%);
+  opacity:0.7;
+}
+</style>
+</head>
+<body>
+
+<h1>Custom Cursor Effect</h1>
+<button>Hover Me</button>
+
+<div class="cursor"></div>
+
+<script>
+const cursor = document.querySelector(".cursor");
+
+// Move main cursor
+document.addEventListener("mousemove", e => {
+  cursor.style.left = e.clientX + "px";
+  cursor.style.top = e.clientY + "px";
+
+  createTrail(e.clientX, e.clientY);
+});
+
+// Hover grow effect
+document.querySelectorAll("button, h1").forEach(el => {
+  el.addEventListener("mouseenter", () => cursor.classList.add("active"));
+  el.addEventListener("mouseleave", () => cursor.classList.remove("active"));
+});
+
+// Create trail particles
+function createTrail(x, y){
+  const trail = document.createElement("div");
+  trail.className = "trail";
+  document.body.appendChild(trail);
+
+  trail.style.left = x + "px";
+  trail.style.top = y + "px";
+
+  setTimeout(() => {
+    trail.style.transition = "all 0.5s ease";
+    trail.style.opacity = "0";
+    trail.style.transform = "translate(-50%, -50%) scale(0.3)";
+  }, 10);
+
+  setTimeout(() => {
+    trail.remove();
+  }, 500);
+}
+</script>
+
+</body>
+</html>
